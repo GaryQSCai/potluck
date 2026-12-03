@@ -77,7 +77,7 @@
       "remote": "https://github.com/mattpocock/skills",
       "upstreamPath": "skills/engineering/domain-modeling",
       "localPath": "plugins/pstack/skills/domain-modeling",
-      "sha": "abeeaf95660ba9e8b7c753eb38f441ca707a8823",
+      "sha": "fe3b143d813e0d9f0b22531e4e4c5f239745d643",
       "exclude": [
         "agents/"
       ]
@@ -86,7 +86,7 @@
       "remote": "https://github.com/addyosmani/agent-skills",
       "upstreamPath": "skills/constraint-driven-development",
       "localPath": "plugins/pstack/skills/constraint-driven-development",
-      "sha": "8c99fa36d90068c82d547f7c12a9d67a3e95f4ee",
+      "sha": "e997ac5b9a74eab332d5e9793bb38a38c8cfdd74",
       "exclude": []
     }
   }
