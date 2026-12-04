@@ -1,0 +1,32 @@
+name: Greenfield pilot recovery
+on:
+  push:
+    branches: [codex/hosted-pilot-recovery]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hosted-pilot-recovery
+  cancel-in-progress: true
+
+jobs:
+  recovery:
+    name: Verify all eight application snapshots
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run the project tests, recovery probes and mutation checks
+        working-directory: evals/greenfield/hosted
+        run: |
+          set -eu
+          for variant in maple-bridge maple-meadow willow-bridge willow-meadow; do
+            for stage in initial extend; do
+              echo "::group::$variant $stage"
+              python3 -B verify.py "$variant" "$stage"
+              echo "::endgroup::"
+            done
+          done

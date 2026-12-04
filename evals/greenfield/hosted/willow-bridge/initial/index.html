@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stockroom receiving</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #f2f4f0; color: #182d23; font: 1rem/1.5 "Inter", system-ui, sans-serif }
+  main { max-width: 45rem; margin: 8vh auto; padding: 1.5rem }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; margin: 0 0 1.5rem }
+  section { background: white; border: 1px solid #ced6cb; border-radius: .65rem; padding: clamp(1rem, 4vw, 2rem); margin-bottom: 1rem }
+  h2 { font-size: 1.25rem; margin: 0 0 .6rem }
+  p { margin: .5rem 0 1rem }
+  label, input { display: block }
+  label { font-weight: 600 }
+  input { max-width: 100%; margin: .4rem 0 1.2rem; font: inherit }
+  button, a { font: inherit; font-weight: 600 }
+  button { padding: .55rem 1.15rem; color: white; background: #245839; border: 0; border-radius: .35rem; cursor: pointer }
+  button:disabled { opacity: .6 }
+  a { color: #245839 }
+  #status:not(:empty) { border-left: .25rem solid #719478; padding-left: .8rem; margin-top: 1.25rem }
+  .scroll { overflow-x: auto }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums }
+  th, td { text-align: left; padding: .45rem; border-bottom: 1px solid #ddd; overflow-wrap: anywhere }
+</style>
+<main>
+  <h1>Stockroom receiving</h1>
+  <section>
+    <h2>Import receipts</h2>
+    <p>Use a CSV with the columns <code>receipt_id,units</code>. You can safely import the same file again.</p>
+    <form id="upload">
+      <label for="file">Receipt file</label>
+      <input id="file" type="file" accept=".csv,text/csv" required>
+      <button id="submit">Import CSV</button>
+    </form>
+    <div id="status" role="status"></div>
+    <div id="details" hidden>
+      <h3>Conflicting quantities</h3>
+      <p>The stored quantities were kept. Check these rows against the delivery.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>CSV row</th><th>Receipt ID</th><th>Stored units</th><th>File units</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table></div>
+    </div>
+  </section>
+  <section>
+    <h2>Export receipts</h2>
+    <a href="/export" download="receipts.json">Download all receipts as JSON</a>
+  </section>
+</main>
+<script>
+  const file = document.querySelector('#file');
+  const button = document.querySelector('#submit');
+  const status = document.querySelector('#status');
+  const details = document.querySelector('#details');
+  const rows = document.querySelector('#rows');
+  document.querySelector('#upload').addEventListener('submit', async event => {
+    event.preventDefault();
+    const selected = file.files[0];
+    if (!selected || button.disabled) return;
+    button.disabled = file.disabled = true;
+    details.hidden = true;
+    rows.replaceChildren();
+    status.textContent = 'Importing ' + selected.name + '…';
+    try {
+      const response = await fetch('/import', {
+        method: 'POST', headers: {'Content-Type': 'text/csv'}, body: selected
+      });
+      const report = await response.json();
+      if (!response.ok) {
+        status.textContent = report.error || 'Import failed. You can retry this file.';
+        return;
+      }
+      status.textContent = selected.name + ' · ' + report.inserted + ' added, ' +
+        report.unchanged + ' already stored, ' + report.conflicts.length + ' conflicting.';
+      for (const conflict of report.conflicts) {
+        const row = rows.insertRow();
+        for (const key of ['row', 'receipt_id', 'stored_units', 'incoming_units'])
+          row.insertCell().textContent = conflict[key];
+      }
+      details.hidden = report.conflicts.length === 0;
+    } catch {
+      status.textContent = 'Confirmation unavailable. Import this file again to check what was stored.';
+    } finally {
+      button.disabled = file.disabled = false;
+    }
+  });
+</script>
+</html>
