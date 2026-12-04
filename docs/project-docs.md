@@ -41,6 +41,12 @@ When grill is done, `grill/scripts/starter.mjs` writes what the project lacks. I
 | `.githooks/pre-commit` | Before each commit, the quality floor of **constraint-driven-development** and a gitleaks secret scan. The starter enables it in the clone and keeps the floor guard in the clone's git folder, outside the tree |
 | `AGENTS.md`, and `CLAUDE.md` holding `@AGENTS.md` | The skeleton of the project's instructions for agents. The agent fills it from grill's decisions and leaves "to confirm" where nothing was settled |
 
+## The first production feature
+
+After you confirm a new project's scope, grill gives the implementation agent the constraints that shape the first feature. For a consequential stack or design choice, the agent records the alternative, its operating or maintenance cost, and when the choice should be revisited. A short README paragraph is enough unless the decision warrants an ADR.
+
+The working feature gives the next contributor a code path to follow and a command that verifies its guarantee. For a retryable import, the check can observe a committed record after confirmation is lost, retry through the user interface, and verify that the record is still present exactly once. Keep the path and command in the existing README or agent instructions. [First-feature handoff](../plugins/pstack/skills/grill/references/new-project-foundation.md)
+
 ## What is retired
 
 | Old document | Replaced by |

@@ -104,4 +104,6 @@ The frontier is empty: every branch of the tree visited, nothing left silently a
 
 The starter is `scripts/starter.mjs` beside this skill. Run it from the project's root, with `--check '<command>'` once the project has its one check command. It writes what the project lacks and never overwrites a file: CI that runs the check on every pull request and on the default branch (until the check is set, that step fails and says so), a pre-commit hook with the quality floor and a secret scan, which it enables in this clone, and an `AGENTS.md` skeleton with a `CLAUDE.md` that reads it. Fill the skeleton from the decisions, and leave "to confirm" where nothing was settled.
 
+When the confirmed scope starts a new project's first production feature, include the [first-feature design and verification guidance](references/new-project-foundation.md) in the implementation handoff.
+
 Then hand the work to **poteto-mode**: the Feature playbook for one feature, or **figure-it-out** for a new project or a program of work. The user's confirmation stands in for any checkpoint that playbook would otherwise stop at (an irreversible action, such as a deploy or deleting data, still pauses as poteto-mode says), so it builds to these files and does not ask the user again; questions that come up later are decided from the files, the defaults, and the principles.
