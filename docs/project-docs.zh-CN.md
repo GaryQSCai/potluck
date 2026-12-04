@@ -41,6 +41,12 @@ grill 结束时，`grill/scripts/starter.mjs` 补上项目缺的文件。已有�
 | `.githooks/pre-commit` | 每次提交前跑 **constraint-driven-development** 的质量底线和 gitleaks 密钥扫描。起步脚本在这份克隆里启用它，并把底线检查放在克隆的 git 文件夹里，不放进代码树 |
 | `AGENTS.md`，以及内容为 `@AGENTS.md` 的 `CLAUDE.md` | 项目给 agent 的说明的骨架。agent 按 grill 定下的决定填写，没定的地方留着"to confirm" |
 
+## 第一个可实际使用的功能
+
+你确认新项目的范围后，grill 会把影响首个功能设计的约束交给实现它的智能体。对于有长远影响的技术栈或设计选择，智能体要说明考虑过的替代方案、该方案的运维或维护成本，以及什么变化值得重新评估这个决定。通常在 README 写一小段就够了，符合决策记录条件时再写 ADR。
+
+后续贡献者应能从首个功能找到可复用的代码路径，以及验证它所保障行为的命令。例如，验证导入重试时，可以在确认消息丢失后先查到已提交的记录，再从用户入口重试，并核实该记录仍只有一条。把代码路径和命令放在现有的 README 或智能体说明中。[首个功能的交接指引](../plugins/pstack/skills/grill/references/new-project-foundation.md)
+
 ## 不再手写的文档
 
 | 旧文档 | 由什么取代 |
